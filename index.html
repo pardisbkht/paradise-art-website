@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mobile Art Parties and Children's Art Classes | Dublin, CA</title>
 <meta name="description" content="Personalized mobile art parties, children's art classes, private lessons, canvas painting, mixed-media experiences, and community workshops in Dublin and the Tri-Valley." />
+<link rel="canonical" href="https://paradiseartstudio.com/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#FAF6EF" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Paradise Art" />
+<meta property="og:title" content="Mobile Art Parties and Children's Art Classes | Dublin, CA" />
+<meta property="og:description" content="Personalized mobile art parties, children's art classes, private lessons, canvas painting, and community workshops in Dublin and the Tri-Valley." />
+<meta property="og:url" content="https://paradiseartstudio.com/" />
+<meta property="og:image" content="https://paradiseartstudio.com/images/image-43.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preload" as="image" href="images/image-43.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Karla:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -13,11 +24,13 @@
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "name": "Paradise Art",
+  "url": "https://paradiseartstudio.com/",
+  "image": "https://paradiseartstudio.com/images/image-43.jpg",
   "description": "Mobile children's art parties, art classes, private lessons, face painting, and creative workshops in Dublin, California and the Tri-Valley.",
   "areaServed": ["Dublin, CA", "Pleasanton, CA", "San Ramon, CA", "Livermore, CA", "San Francisco Bay Area"],
   "address": { "@type": "PostalAddress", "addressLocality": "Dublin", "addressRegion": "CA", "addressCountry": "US" },
   "telephone": "+1-408-702-2075",
-  "email": "pardis.bakhtiarii@gmail.com",
+  "email": "contact@paradiseartstudio.com",
   "sameAs": []
 }
 </script>
@@ -40,6 +53,7 @@
 </style>
 </head>
 <body>
+<noscript><main style="max-width:720px;margin:40px auto;padding:0 20px;font-family:Georgia,serif;color:#1C2A38"><h1>Paradise Art: Mobile Art Parties and Children's Art Classes</h1><p>Personalized mobile art parties, guided canvas painting, creative mixed-media parties, face painting, private lessons, children's art classes, and school and community workshops in Dublin, Pleasanton, San Ramon, Livermore and the Tri-Valley, California.</p><p>Call or text <a href="tel:+14087022075">408-702-2075</a> or email <a href="mailto:contact@paradiseartstudio.com">contact@paradiseartstudio.com</a>.</p></main></noscript>
 <div id="root" style="min-height:100vh;display:flex;flex-direction:column;background:#FAF6EF"></div>
 
 <script>
@@ -262,7 +276,7 @@ function renderHome() {
       <p style="margin:26px 0 0;font-size:19px;line-height:1.6;color:#4A5866;max-width:50ch">We are passionate about innovative curriculum design in visual arts teaching, and we bring that same care to every art party we host. Whether you're searching for art classes or planning a creative celebration, we offer engaging instruction and memorable experiences for every student and guest.</p>
     </div>
     <div style="position:relative">
-      <div style="aspect-ratio:4/5;border:1px solid rgba(28,42,56,0.14);overflow:hidden"><img src="${HOME_HERO_PHOTO}" alt="Children painting on canvases at an outdoor art party" style="width:100%;height:100%;object-fit:cover;display:block" /></div>
+      <div style="aspect-ratio:4/5;border:1px solid rgba(28,42,56,0.14);overflow:hidden"><img fetchpriority="high" decoding="async" src="${HOME_HERO_PHOTO}" alt="Children painting on canvases at an outdoor art party" style="width:100%;height:100%;object-fit:cover;display:block" /></div>
     </div>
   </section>
 
@@ -310,7 +324,7 @@ function renderParties() {
   <section style="max-width:1180px;margin:0 auto;padding:clamp(32px,4vw,56px) 24px clamp(48px,6vw,88px);display:grid;gap:32px">
     ${CONTENT.parties.map(p => `
     <article style="background:#FFFDF8;border:1px solid rgba(28,42,56,0.13);display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
-      ${p.photo ? `<div style="min-height:280px;overflow:hidden"><img src="${p.photo}" alt="${p.alt}" style="width:100%;height:100%;object-fit:cover;display:block" /></div>` : photoPlaceholder(p.alt, p.slot, "min-height:280px")}
+      ${p.photo ? `<div style="min-height:280px;overflow:hidden"><img loading="lazy" decoding="async" src="${p.photo}" alt="${p.alt}" style="width:100%;height:100%;object-fit:cover;display:block" /></div>` : photoPlaceholder(p.alt, p.slot, "min-height:280px")}
       <div style="padding:clamp(28px,3vw,44px)">
         <h2 style="margin:0 0 14px;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(26px,2.6vw,34px)">${p.name}</h2>
         <p style="margin:0 0 22px;font-size:16.5px;line-height:1.7;color:#3E4C5A;max-width:56ch">${p.blurb}</p>
@@ -335,7 +349,7 @@ function renderStudentArt() {
       ${STUDENT_ART.map((src, i) => `
       <li>
         <div style="aspect-ratio:4/5;border:1px solid rgba(28,42,56,0.14);overflow:hidden">
-          <img src="${src}" alt="Student artwork from Art Exploration class, photo ${i+1}" style="width:100%;height:100%;object-fit:cover;display:block" />
+          <img loading="lazy" decoding="async" src="${src}" alt="Student artwork from Art Exploration class, photo ${i+1}" style="width:100%;height:100%;object-fit:cover;display:block" />
         </div>
       </li>`).join("")}
     </ul>
@@ -395,7 +409,7 @@ function renderFoundationsArt() {
       ${FOUNDATIONS_ART.map((src, i) => `
       <li>
         <div style="aspect-ratio:4/5;border:1px solid rgba(28,42,56,0.14);overflow:hidden">
-          <img src="${src}" alt="Student artwork from Art Foundations class, photo ${i+1}" style="width:100%;height:100%;object-fit:cover;display:block" />
+          <img loading="lazy" decoding="async" src="${src}" alt="Student artwork from Art Foundations class, photo ${i+1}" style="width:100%;height:100%;object-fit:cover;display:block" />
         </div>
       </li>`).join("")}
     </ul>
@@ -410,7 +424,7 @@ function renderAdvancementArt() {
       ${ADVANCEMENT_ART.map((src, i) => `
       <li>
         <div style="aspect-ratio:4/5;border:1px solid rgba(28,42,56,0.14);overflow:hidden">
-          <img src="${src}" alt="Student artwork from Art Advancement class, photo ${i+1}" style="width:100%;height:100%;object-fit:cover;display:block" />
+          <img loading="lazy" decoding="async" src="${src}" alt="Student artwork from Art Advancement class, photo ${i+1}" style="width:100%;height:100%;object-fit:cover;display:block" />
         </div>
       </li>`).join("")}
     </ul>
@@ -485,7 +499,7 @@ function renderContact() {
         <h2 style="margin:0 0 12px;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:24px">Reach Us Directly</h2>
         <ul style="display:grid;gap:8px;font-size:16px;color:#3E4C5A">
           <li><a href="tel:+14087022075">(408) 702-2075</a></li>
-          <li><a href="mailto:pardis.bakhtiarii@gmail.com">pardis.bakhtiarii@gmail.com</a></li>
+          <li><a href="mailto:contact@paradiseartstudio.com">contact@paradiseartstudio.com</a></li>
         </ul>
       </div>
     </aside>
@@ -513,7 +527,7 @@ function renderFooter() {
       </nav>
       <div style="display:grid;gap:9px;align-content:start;font-size:15px;color:#DCD3C6">
         <a href="tel:+14087022075" style="color:#DCD3C6;border-bottom-color:rgba(220,211,198,0.4)">(408) 702-2075</a>
-        <a href="mailto:pardis.bakhtiarii@gmail.com" style="color:#DCD3C6;border-bottom-color:rgba(220,211,198,0.4)">pardis.bakhtiarii@gmail.com</a>
+        <a href="mailto:contact@paradiseartstudio.com" style="color:#DCD3C6;border-bottom-color:rgba(220,211,198,0.4)">contact@paradiseartstudio.com</a>
       </div>
     </div>
     <div style="max-width:1180px;margin:0 auto;padding:0 24px clamp(80px,9vw,44px)"></div>
