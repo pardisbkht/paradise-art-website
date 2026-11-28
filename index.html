@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobile Art Parties and Children's Art Classes | Dublin, CA</title>
+<meta name="description" content="Personalized mobile art parties, children's art classes, private lessons, canvas painting, mixed-media experiences, and community workshops in Dublin and the Tri-Valley." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Karla:wght@400;500;600&display=swap" rel="stylesheet" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Paradise Art",
+  "description": "Mobile children's art parties, art classes, private lessons, face painting, and creative workshops in Dublin, California and the Tri-Valley.",
+  "areaServed": ["Dublin, CA", "Pleasanton, CA", "San Ramon, CA", "Livermore, CA", "San Francisco Bay Area"],
+  "address": { "@type": "PostalAddress", "addressLocality": "Dublin", "addressRegion": "CA", "addressCountry": "US" },
+  "telephone": "+1-408-702-2075",
+  "email": "pardis.bakhtiarii@gmail.com",
+  "sameAs": []
+}
+</script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #FAF6EF; color: #1C2A38; font-family: Karla, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: #B8543F; text-decoration: none; border-bottom: 1px solid rgba(184,84,63,0.35); }
+  a:hover { color: #1C2A38; border-bottom-color: rgba(28,42,56,0.4); }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid #B8543F; outline-offset: 3px; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  p { text-wrap: pretty; }
+  img { max-width: 100%; }
+  .navbtn:hover, .footlink:hover { color: #1C2A38; }
+  .btn-primary:hover { background: #9E432F !important; }
+  .btn-dark:hover { background: #B8543F !important; }
+  .btn-outline:hover { border-color: #1C2A38 !important; background: #FFFDF8 !important; }
+  .btn-outline-dark:hover { background: #1C2A38 !important; color: #FAF6EF !important; }
+</style>
+</head>
+<body>
+<div id="root" style="min-height:100vh;display:flex;flex-direction:column;background:#FAF6EF"></div>
+
+<script>
+const STUDENT_ART = [
+"images/image-01.jpg",
+"images/image-02.jpg",
+"images/image-03.jpg",
+"images/image-04.jpg",
+"images/image-05.jpg",
+"images/image-06.jpg",
+"images/image-07.jpg",
+"images/image-08.jpg",
+"images/image-09.jpg",
+"images/image-10.jpg",
+"images/image-11.jpg",
+"images/image-12.jpg",
+"images/image-13.jpg",
+"images/image-14.jpg",
+"images/image-15.jpg",
+"images/image-16.jpg"
+];
+
+const FOUNDATIONS_ART = [
+"images/image-17.jpg",
+"images/image-18.jpg",
+"images/image-19.jpg",
+"images/image-20.jpg",
+"images/image-21.jpg",
+"images/image-22.jpg",
+"images/image-23.jpg",
+"images/image-24.jpg",
+"images/image-25.jpg",
+"images/image-26.jpg",
+"images/image-27.jpg",
+"images/image-28.jpg",
+"images/image-29.jpg",
+"images/image-30.jpg",
+"images/image-31.jpg",
+"images/image-32.jpg",
+"images/image-33.jpg"
+];
+
+const ADVANCEMENT_ART = [
+"images/image-34.jpg",
+"images/image-35.jpg",
+"images/image-36.jpg",
+"images/image-37.jpg",
+"images/image-38.jpg",
+"images/image-39.jpg"
+];
+
+const FACE_PAINTING_PHOTO = "images/image-40.jpg";
+const CANVAS_PARTY_PHOTO = "images/image-41.jpg";
+const MIXEDMEDIA_PARTY_PHOTO = "images/image-42.jpg";
+
+
+const HOME_HERO_PHOTO = "images/image-43.jpg";
+
+const COMMUNITY_WORKSHOP_PHOTO = "images/image-44.jpg";
+
+const CONTENT = {
+  nav: [
+    { id: "home", label: "Home" },
+    { id: "parties", label: "Art Parties" },
+    { id: "classes", label: "Art Classes" },
+    { id: "contact", label: "Contact" }
+  ],
+  meta: {
+    home: { title: "Mobile Art Parties and Children's Art Classes | Dublin, CA", desc: "Personalized mobile art parties, children's art classes, private lessons, canvas painting, mixed-media experiences, and community workshops in Dublin and the Tri-Valley." },
+    parties: { title: "Mobile Children's Art Parties in Dublin, CA | Paradise Art", desc: "Canvas painting parties for kids, mixed-media parties, and face painting for children's events. Mobile art parties in Dublin, Pleasanton, San Ramon, and the Tri-Valley." },
+    classes: { title: "Children's Art Classes in Dublin & Pleasanton | Paradise Art", desc: "Art classes for ages 5 and up plus private art lessons in the Tri-Valley, taught at your location or online, from beginner exploration to advanced art classes for children in Dublin." },
+    contact: { title: "Send an Inquiry | Paradise Art, Dublin CA", desc: "Inquire about mobile children's art parties, kids' mixed-media parties in the Bay Area, art classes, and community workshops." }
+  },
+  steps: [
+    { n: "01", title: "Choose Your Experience", body: "Select a canvas painting party, mixed-media party, art class, or customized workshop." },
+    { n: "02", title: "Tell Us About Your Group", body: "Share the participants' ages, group size, location, interests, theme, and preferred date." },
+    { n: "03", title: "We Bring the Studio", body: "We arrive with the planned project, tools, materials, and protective table coverings." },
+    { n: "04", title: "Create and Celebrate", body: "Children enjoy a guided creative experience and take home their finished artwork." }
+  ],
+  differentiators: [
+    { title: "Personalized Projects", body: "Every celebration begins with the birthday child's story. We personalize the creative experience so it feels truly theirs. Choose from the project gallery, personalize colors, subjects, or details, or request a completely customized project—fully customized work may require additional preparation time and fees.", tags: ["Animals", "Nature & botanical", "Fantasy", "Space", "Fashion", "Cultural patterns", "Artist-inspired"] },
+    { title: "Collaborative Birthday Masterpiece", body: "Along with their individual projects, guests can contribute to a collaborative birthday masterpiece created especially for the guest of honor. Offered as an optional upgrade.", tags: ["Group-painted canvas", "Friendship garden", "Birthday-wishes collage", "Combined composition"] },
+    { title: "Museum-Inspired Experiences", body: "Playful, age-appropriate projects inspired by artists, movements, museum objects, nature, storytelling, and global traditions—creative and accessible rather than academic.", tags: ["Monet's Magical Garden", "Van Gogh's Starry Birthday", "Pop Art Celebration", "Persian Patterns and Colors", "Space and Galaxy Painting"] },
+    { title: "Guidance with Creative Freedom", body: "No two artworks need to look the same. Children receive supportive guidance while being encouraged to make their own creative decisions.", tags: ["No experience needed", "Own color choices", "Original results"] },
+    { title: "Educator-Led Programming", body: "Experiences designed and facilitated by a Ph.D.-trained art educator and museum professional with more than 15 years of experience—so instruction is age-appropriate, projects are thoughtfully designed, and the event stays organized from start to finish.", tags: ["Age-appropriate instruction", "Thoughtful project design", "Adapted to all levels"] }
+  ],
+  parties: [
+    { name: "Guided Canvas Painting Party", blurb: "A colorful guided-painting experience with room for personal expression. Children learn step by step while selecting their own colors, patterns, and creative details.", photo: CANVAS_PARTY_PHOTO, alt: "Children painting individual canvases on easels with guidance at a party", includes: ["Guided painting instruction", "Canvas, paint, brushes, and materials", "Protective table coverings", "Project choices or personalized themes", "Setup and cleanup", "A finished canvas for every child"], facts: [], cta: "Request This Party" },
+    { name: "Creative Mixed-Media Party", blurb: "A hands-on experience combining colors, textures, and materials. Each child creates an original artwork inspired by their own ideas and imagination—drawing, painting, collage, texture, printmaking, or simple sculpture.", photo: MIXEDMEDIA_PARTY_PHOTO, alt: "Children creating nature-inspired mixed-media collage art at a table", includes: ["A customized mixed-media project", "All necessary materials", "Professional instruction", "Protective table coverings", "Setup and cleanup", "A finished project for every child"], facts: [], cta: "Request This Party" },
+    { name: "Face Painting", blurb: "An optional addition to eligible parties and events rather than a full art-party package. Designs include butterflies, flowers, animals, rainbows, superheroes, fantasy designs, and colorful patterns.", photo: FACE_PAINTING_PHOTO, alt: "A child getting a colorful butterfly design face-painted on her cheek", includes: ["Design categories: butterflies, flowers, animals", "Rainbows, superheroes, and fantasy designs", "Colorful patterns", "Available with eligible parties and community events"], facts: [], cta: "Add Face Painting" },
+    { name: "School & Community Workshops", blurb: "Engaging, age-appropriate art workshops for schools, libraries, and community organizations. Programs can be customized by group size, age range, educational goals, available space, theme, budget, materials, and accessibility needs.", photo: COMMUNITY_WORKSHOP_PHOTO, alt: "Children creating a collaborative nature-inspired art piece at a library with their instructor", includes: ["Guided canvas painting, drawing, or mixed media", "Collaborative and seasonal projects", "Museum- and culturally-inspired activities", "Face painting available for community events", "Customized to your group's needs"], facts: [], cta: "Request a Workshop" }
+  ],
+  favors: ["Mini sketchbooks", "Personalized art kits", "Artist certificates", "Decorated aprons", "Take-home project kits", "Small painting kits"],
+  levels: [
+    { title: "Art Exploration", ages: "Ages 4–6", blurb: "Through playful projects and hands-on exploration, young artists discover colors, materials, and creative possibilities while building confidence and foundational skills.", detail: "Art Exploration is designed for 4-6 year old students, focusing on developing fine motor skills, exploring a variety of art media, building primary art vocabulary, and cultivating an open mind and curiosity about art.", skills: ["Drawing, painting, collage, and mixed media", "Colors, lines, shapes, patterns, and textures", "Imaginative storytelling", "Basic observation", "Creative decision-making", "Age-appropriate use of materials", "Personal expression"], facts: [] },
+    { title: "Art Foundations", ages: "Ages 7–9", blurb: "Students strengthen essential art skills through engaging projects that balance guided instruction with creative freedom.", detail: "Art Foundation is designed for 7-9 years old students focusing on building fundamental skills in visual art, be exposed to variety of artistic styles, using professional art vocabulary to communicate ideas.", skills: ["Observational drawing", "Shape, proportion, and composition", "Color mixing and color theory", "Painting techniques", "Shading, texture, and value", "Mixed-media experimentation", "Creative problem-solving", "Independent artistic choices"], facts: [] },
+    { title: "Art Advancement", ages: "+10", blurb: "Designed for emerging artists ready for greater challenge, this program combines technical instruction, creative experimentation, and increasingly independent projects.", detail: "Art Advancement is designed for experienced 5+ grade students. This class will focus on expanding complex drawing and painting skills, advanced color theory, professional use of multiple media.", skills: ["Detailed observational drawing", "Perspective and proportion", "Composition", "Light, shadow, and realistic shading", "Advanced color theory", "Acrylic and watercolor painting", "Charcoal, pastel, and colored pencil", "Portrait, landscape, figure, and still-life studies", "Artist- and museum-inspired projects", "Developing a personal artistic style", "Multi-session projects", "Portfolio development when appropriate"], facts: [] }
+  ],
+  alsoAvailable: ["Private art lessons in the Tri-Valley", "Small-group instruction", "Customized skill development", "Short-term workshops", "Seasonal classes", "Advanced portfolio guidance"],
+  programs: ["Guided canvas painting", "Drawing", "Mixed media", "Collaborative art", "Seasonal projects", "Museum-inspired activities", "Cultural art activities", "Face painting for community events"],
+  customizedOn: ["Participants' ages", "Group size", "Program duration", "Educational goals", "Available space", "Event theme", "Budget", "Materials", "Accessibility needs"],
+  gallery: [
+    { label: "Canvas Painting", caption: "Individual guided canvases", slot: "gallery — canvas painting", alt: "Placeholder image representing canvas painting projects" },
+    { label: "Mixed Media", caption: "Layered color, texture, and collage", slot: "gallery — mixed media", alt: "Placeholder image representing mixed-media projects" },
+    { label: "Collaborative Artwork", caption: "One piece made by every guest", slot: "gallery — collaborative artwork", alt: "Placeholder image representing collaborative artwork" },
+    { label: "Museum-Inspired", caption: "Artist- and movement-inspired projects", slot: "gallery — museum-inspired", alt: "Placeholder image representing museum-inspired activities" },
+    { label: "Student Artwork", caption: "Work from ongoing classes", slot: "gallery — student artwork", alt: "Placeholder image representing student artwork" },
+    { label: "Art Classes", caption: "Sessions in progress", slot: "gallery — art classes", alt: "Placeholder image representing art classes" },
+    { label: "Seasonal Projects", caption: "Projects tied to the time of year", slot: "gallery — seasonal projects", alt: "Placeholder image representing seasonal projects" },
+    { label: "Community Workshops", caption: "Schools, libraries, and events", slot: "gallery — community workshops", alt: "Placeholder image representing community workshops" }
+  ],
+  testimonials: ["Customer testimonial coming soon.", "Customer testimonial coming soon.", "Customer testimonial coming soon."],
+  serviceOptions: ["Guided Canvas Painting Party", "Creative Mixed-Media Party", "Face Painting", "Collaborative Birthday Masterpiece", "Art Exploration (ages 5–7)", "Art Foundations (ages 7–10)", "Art Advancement (ages 10+)", "Private lesson", "School, library, or community workshop"],
+  faq: [
+    { q: "What ages are the activities designed for?", a: "Programs are designed for children approximately ages 5 and older. Projects and instruction are adjusted to the ages in your group." },
+    { q: "How do I select the right class level?", a: "Age ranges are general guidelines. Tell us about your child's experience, interests, confidence, and readiness for structured instruction, and we'll recommend a level." },
+    { q: "Where can an art party be held?", a: "At your home, a private venue, a school, a library, a community center, or an outdoor space. We bring the studio to you—there is no permanent studio to visit." },
+    { q: "Which cities do you serve?", a: "We are based in Dublin, California and serve Dublin, Pleasanton, San Ramon, Livermore, and selected surrounding Bay Area communities. Travel availability depends on the date and location." },
+    { q: "Are all materials included?", a: "Yes. In-person parties, classes, and workshops include the art materials for the planned project." },
+    { q: "What does the host need to provide?", a: "Typically tables, seating, and access to the work area. Specific requirements are confirmed for your project and group. [PLACEHOLDER host checklist]" },
+    { q: "Are tables and work surfaces protected?", a: "Yes. Protective table coverings are brought and used for every project." },
+    { q: "Is setup and cleanup included?", a: "Yes. Setup and cleanup of the art activity are handled as part of the experience." },
+    { q: "How many children can participate?", a: "Group size depends on the project, the space, and the time available. [PLACEHOLDER group-size ranges]" },
+    { q: "Can the project match the party theme?", a: "Yes. Projects can reflect the birthday child's interests, age, favorite colors, and party theme. Fully customized projects may require additional preparation time and fees." },
+    { q: "Does every child take home a finished project?", a: "Yes. Every child completes and takes home their own artwork." },
+    { q: "Can beginners participate?", a: "Yes. No previous art experience is required at any level." },
+    { q: "How much space is required?", a: "Enough table space for each participant to work comfortably, plus room for materials. Specific space needs are confirmed with your project. [PLACEHOLDER space requirements]" },
+    { q: "How far in advance should families inquire?", a: "Earlier inquiries give the most date options, especially for weekends and holidays. [PLACEHOLDER recommended lead time]" },
+    { q: "Can schools and libraries request custom workshops?", a: "Yes. Programs can be customized by age range, group size, duration, educational goals, available space, theme, budget, materials, and accessibility needs." },
+    { q: "Can face painting be added?", a: "Face painting is available as an optional add-on to eligible parties and community events, subject to availability." },
+    { q: "Are travel fees applicable?", a: "Locations outside the primary service area may require a travel fee. Any travel fee is confirmed before booking. [PLACEHOLDER travel fee]" },
+    { q: "What is the cancellation or rescheduling policy?", a: "[PLACEHOLDER cancellation and rescheduling policy — not yet finalized.]" },
+    { q: "Can photographs be taken during the event?", a: "[PLACEHOLDER photography policy — not yet finalized. Photographs of children are never used without appropriate permission.]" },
+    { q: "What happens if an outdoor event is affected by weather?", a: "[PLACEHOLDER weather and outdoor-event policy — not yet finalized. An indoor backup space is recommended.]" }
+  ]
+};
+
+let state = { page: "home", submitted: false, classLevel: null };
+
+function go(page) {
+  state.page = page;
+  state.submitted = false;
+  state.classLevel = null;
+  window.scrollTo({ top: 0, behavior: "auto" });
+  render();
+}
+function selectLevel(idx) {
+  state.classLevel = idx;
+  window.scrollTo({ top: 0, behavior: "auto" });
+  render();
+}
+function backToLevels() {
+  state.classLevel = null;
+  window.scrollTo({ top: 0, behavior: "auto" });
+  render();
+}
+function goGallery() {
+  go("home");
+  setTimeout(() => {
+    const el = document.getElementById("gallery");
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80, behavior: "smooth" });
+  }, 60);
+}
+function submitForm(e) {
+  e.preventDefault();
+  state.submitted = true;
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function resetForm() {
+  state.submitted = false;
+  render();
+}
+
+function esc(s) { return String(s); }
+
+function photoPlaceholder(alt, slot, styleExtra) {
+  return `<div role="img" aria-label="${alt}" style="background:repeating-linear-gradient(135deg,#EFE7DA 0 10px,#F6F1E7 10px 20px);display:flex;align-items:flex-end;padding:18px;${styleExtra || ""}">
+    <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:#6B6154;background:#FFFDF8;padding:6px 9px;border:1px solid rgba(28,42,56,0.12)">${slot}</span>
+  </div>`;
+}
+
+function renderNav() {
+  return CONTENT.nav.map(n => `
+    <button class="navbtn" onclick="go('${n.id}')" style="background:none;border:0;padding:8px 10px;cursor:pointer;font-size:14.5px;font-weight:500;letter-spacing:0.01em;color:${n.id===state.page?'#1C2A38':'#3E4C5A'}">
+      ${n.label}
+      ${n.id===state.page ? '<span style="display:block;height:2px;background:#B8543F;margin-top:5px"></span>' : ''}
+    </button>`).join("");
+}
+
+function renderHeader() {
+  return `
+  <header style="position:sticky;top:0;z-index:40;background:rgba(250,246,239,0.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(28,42,56,0.1)">
+    <div style="max-width:1180px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap">
+      <button onclick="go('home')" aria-label="Paradise Art, home" style="display:flex;align-items:baseline;gap:10px;background:none;border:0;padding:0;cursor:pointer">
+        <span style="font-family:'Instrument Serif',Georgia,serif;font-size:30px;letter-spacing:0.01em;line-height:1">Paradise Art</span>
+      </button>
+      <nav aria-label="Main" style="display:flex;align-items:center;gap:4px;flex-wrap:wrap">
+        ${renderNav()}
+        <button class="btn-primary" onclick="go('contact')" style="margin-left:10px;padding:11px 20px;border:1px solid #1C2A38;border-radius:999px;background:#1C2A38;color:#FAF6EF;font-size:14.5px;font-weight:500;cursor:pointer">Send an Inquiry</button>
+      </nav>
+    </div>
+  </header>`;
+}
+
+function renderInquiryCTA() {
+  return `
+  <section style="max-width:1180px;margin:0 auto;padding:clamp(56px,7vw,88px) 24px;text-align:center">
+    <h2 style="margin:0 0 16px;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(28px,3.2vw,38px)">Have Questions? Send an Inquiry.</h2>
+    <p style="margin:0 0 28px;font-size:17px;line-height:1.7;color:#4A5866;max-width:52ch;margin-left:auto;margin-right:auto">Tell us about your celebration, class, or program, and we'll help you find the right fit.</p>
+    <button class="btn-primary" onclick="go('contact')" style="padding:15px 28px;border:0;border-radius:999px;background:#B8543F;color:#FFFDF8;font-size:16px;font-weight:600;cursor:pointer">Send an Inquiry</button>
+  </section>`;
+}
+
+function renderHome() {
+  return `
+  <section style="max-width:1180px;margin:0 auto;padding:clamp(48px,7vw,96px) 24px clamp(40px,5vw,72px);display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:clamp(32px,5vw,64px);align-items:center">
+    <div style="max-width:560px">
+      <h1 style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(44px,6.4vw,74px);line-height:1.03;letter-spacing:-0.015em">Art Parties and Art Classes for Every Young Artist</h1>
+      <p style="margin:26px 0 0;font-size:19px;line-height:1.6;color:#4A5866;max-width:50ch">We are passionate about innovative curriculum design in visual arts teaching, and we bring that same care to every art party we host. Whether you're searching for art classes or planning a creative celebration, we offer engaging instruction and memorable experiences for every student and guest.</p>
+    </div>
+    <div style="position:relative">
+      <div style="aspect-ratio:4/5;border:1px solid rgba(28,42,56,0.14);overflow:hidden"><img src="${HOME_HERO_PHOTO}" alt="Children painting on canvases at an outdoor art party" style="width:100%;height:100%;object-fit:cover;display:block" /></div>
+    </div>
+  </section>
+
+  <section style="max-width:1180px;margin:0 auto;padding:clamp(56px,7vw,104px) 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(32px,5vw,72px);align-items:start">
+    <div>
+      <p style="margin:0 0 12px;font-size:13px;letter-spacing:0.16em;text-transform:uppercase;color:#4E7F7C;font-weight:600">What We Offer</p>
+      <h2 style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(28px,3.2vw,38px);line-height:1.15;max-width:22ch">Courses that combine imaginative thinking, professional techniques, and dedicated teaching—plus art parties, private lessons, and workshops for schools and community groups.</h2>
+    </div>
+    <div style="max-width:56ch">
+      <p style="margin:0 0 12px;font-size:13px;letter-spacing:0.16em;text-transform:uppercase;color:#4E7F7C;font-weight:600">Why People Choose Us</p>
+      <p style="margin:0;font-size:17px;line-height:1.75;color:#3E4C5A">We cultivate curiosity, build the courage to experiment, and develop a sense of self identity.</p>
+    </div>
+  </section>
+
+  <section style="background:#FFFDF8;border-top:1px solid rgba(28,42,56,0.1)">
+    <div style="max-width:1180px;margin:0 auto;padding:clamp(56px,7vw,96px) 24px">
+      <h2 style="margin:0 0 12px;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(30px,3.4vw,42px)">How It Works</h2>
+      <p style="margin:0 0 48px;color:#4A5866;font-size:17px;max-width:52ch">Four simple steps from first inquiry to finished artwork.</p>
+      <ol style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:36px">
+        ${CONTENT.steps.map(step => `
+        <li style="border-top:2px solid #1C2A38;padding-top:18px">
+          <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;letter-spacing:0.1em;color:#4E7F7C">${step.n}</span>
+          <h3 style="margin:10px 0 8px;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:24px">${step.title}</h3>
+          <p style="margin:0;font-size:15.5px;line-height:1.65;color:#4A5866">${step.body}</p>
+        </li>`).join("")}
+      </ol>
+    </div>
+  </section>
+
+  <section style="max-width:1180px;margin:0 auto;padding:clamp(56px,7vw,88px) 24px">
+    <p style="margin:0;font-size:18px;line-height:1.75;color:#3E4C5A;max-width:70ch">We believe in the importance of art in making a positive impact on society. Our art classes and art parties are dedicated to providing a safe, fun, and inclusive experience for all kids.</p>
+  </section>
+
+  ${renderInquiryCTA()}`;
+}
+
+function renderParties() {
+  return `
+  <section style="max-width:1180px;margin:0 auto;padding:clamp(48px,6vw,88px) 24px clamp(24px,3vw,40px)">
+    <p style="margin:0 0 20px;font-size:13px;letter-spacing:0.16em;text-transform:uppercase;color:#4E7F7C;font-weight:600">Art Parties</p>
+    <h1 style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(38px,5.4vw,64px);line-height:1.05;max-width:24ch">Let's Create Something to Celebrate</h1>
+    <p style="margin:24px 0 0;font-size:19px;line-height:1.6;color:#4A5866;max-width:58ch">Every celebration deserves a creative touch. We'll bring the materials, the guidance, and the fun—wherever you're hosting—so you can focus on making memories.</p>
+  </section>
+
+  <section style="max-width:1180px;margin:0 auto;padding:clamp(32px,4vw,56px) 24px clamp(48px,6vw,88px);display:grid;gap:32px">
+    ${CONTENT.parties.map(p => `
+    <article style="background:#FFFDF8;border:1px solid rgba(28,42,56,0.13);display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+      ${p.photo ? `<div style="min-height:280px;overflow:hidden"><img src="${p.photo}" alt="${p.alt}" style="width:100%;height:100%;object-fit:cover;display:block" /></div>` : photoPlaceholder(p.alt, p.slot, "min-height:280px")}
+      <div style="padding:clamp(28px,3vw,44px)">
+        <h2 style="margin:0 0 14px;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(26px,2.6vw,34px)">${p.name}</h2>
+        <p style="margin:0 0 22px;font-size:16.5px;line-height:1.7;color:#3E4C5A;max-width:56ch">${p.blurb}</p>
+        <ul style="display:grid;gap:9px;margin-bottom:26px">
+          ${p.includes.map(line => `<li style="display:flex;gap:10px;font-size:15.5px;line-height:1.55;color:#3E4C5A"><span aria-hidden="true" style="flex:none;width:5px;height:5px;border-radius:50%;background:#B8543F;margin-top:8px"></span><span>${line}</span></li>`).join("")}
+        </ul>
+        ${p.facts.length ? `<dl style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px;margin:0 0 28px;padding:20px 0;border-top:1px solid rgba(28,42,56,0.12);border-bottom:1px solid rgba(28,42,56,0.12)">
+          ${p.facts.map(f => `<div><dt style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#7A8794;margin-bottom:6px">${f.k}</dt><dd style="margin:0;font-size:15.5px;color:#1C2A38">${f.v}</dd></div>`).join("")}
+        </dl>` : ""}
+      </div>
+    </article>`).join("")}
+  </section>
+
+  ${renderInquiryCTA()}`;
+}
+
+function renderStudentArt() {
+  return `
+  <section style="max-width:1180px;margin:0 auto;padding:0 24px clamp(48px,6vw,88px)">
+    <h2 style="margin:0 0 8px;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(28px,3vw,38px)">Student Work — Art Exploration</h2>
+    <ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:clamp(16px,2vw,28px)">
+      ${STUDENT_ART.map((src, i) => `
+      <li>
+        <div style="aspect-ratio:4/5;border:1px solid rgba(28,42,56,0.14);overflow:hidden">
+          <img src="${src}" alt="Student artwork from Art Exploration class, photo ${i+1}" style="width:100%;height:100%;object-fit:cover;display:block" />
+        </div>
+      </li>`).join("")}
+    </ul>
+  </section>`;
+}
+
+function renderLevelDetail(idx) {
+  const lv = CONTENT.levels[idx];
+  return `
+  <section style="max-width:1180px;margin:0 auto;padding:clamp(32px,4vw,56px) 24px clamp(40px,5vw,72px)">
+    <button onclick="backToLevels()" style="background:none;border:0;padding:0;margin-bottom:28px;color:#4E7F7C;font-size:14.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px">&larr; Back to all classes</button>
+    <article style="background:#FFFDF8;border:1px solid rgba(28,42,56,0.13);padding:clamp(28px,3.4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(28px,3.5vw,56px)">
+      <div>
+        <p style="margin:0 0 10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;letter-spacing:0.1em;color:#4E7F7C">${lv.ages}</p>
+        <h1 style="margin:0 0 16px;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(30px,3vw,42px)">${lv.title}</h1>
+        <p style="margin:0 0 16px;font-size:16.5px;line-height:1.7;color:#3E4C5A;max-width:48ch">${lv.blurb}</p>
+        <p style="margin:0 0 24px;font-size:16px;line-height:1.7;color:#4A5866;max-width:48ch">${lv.detail}</p>
+        <button class="btn-outline-dark" onclick="go('contact')" style="padding:14px 26px;border:1px solid #1C2A38;border-radius:999px;background:none;color:#1C2A38;font-size:15.5px;font-weight:600;cursor:pointer">Ask About This Class</button>
+      </div>
+      <div>
+        <h3 style="margin:0 0 14px;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#7A8794;font-weight:600">Skills Covered</h3>
+        <ul style="display:grid;gap:8px">
+          ${lv.skills.map(s => `<li style="display:flex;gap:10px;font-size:15.5px;line-height:1.55;color:#3E4C5A"><span aria-hidden="true" style="flex:none;width:5px;height:5px;border-radius:50%;background:#B8543F;margin-top:8px"></span><span>${s}</span></li>`).join("")}
+        </ul>
+      </div>
+    </article>
+  </section>
+  ${idx === 0 ? renderStudentArt() : ""}
+  ${idx === 1 ? renderFoundationsArt() : ""}
+  ${idx === 2 ? renderAdvancementArt() : ""}`;
+}
+
+function renderLevelCards() {
+  return `
+  <section style="max-width:1180px;margin:0 auto;padding:clamp(32px,4vw,56px) 24px clamp(40px,5vw,72px);display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px">
+    ${CONTENT.levels.map((lv, i) => `
+    <article onclick="selectLevel(${i})" style="cursor:pointer;background:#FFFDF8;border:1px solid rgba(28,42,56,0.13);padding:clamp(28px,3vw,40px);transition:border-color .15s" onmouseover="this.style.borderColor='rgba(184,84,63,0.5)'" onmouseout="this.style.borderColor='rgba(28,42,56,0.13)'">
+      <p style="margin:0 0 10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;letter-spacing:0.1em;color:#4E7F7C">${lv.ages}</p>
+      <h2 style="margin:0 0 14px;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(24px,2.4vw,30px)">${lv.title}</h2>
+      <p style="margin:0 0 20px;font-size:16px;line-height:1.65;color:#4A5866">${lv.blurb}</p>
+      <span style="color:#B8543F;font-size:15px;font-weight:600">See details &rarr;</span>
+    </article>`).join("")}
+    <article onclick="go('contact')" style="cursor:pointer;background:#FFFDF8;border:1px solid rgba(28,42,56,0.13);padding:clamp(28px,3vw,40px);transition:border-color .15s" onmouseover="this.style.borderColor='rgba(184,84,63,0.5)'" onmouseout="this.style.borderColor='rgba(28,42,56,0.13)'">
+      <p style="margin:0 0 10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;letter-spacing:0.1em;color:#4E7F7C">All Ages</p>
+      <h2 style="margin:0 0 14px;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(24px,2.4vw,30px)">Online Classes</h2>
+      <p style="margin:0 0 20px;font-size:16px;line-height:1.65;color:#4A5866">Live, guided art instruction from home—the same creative curriculum, taught over video for students who prefer to learn remotely.</p>
+      <span style="color:#B8543F;font-size:15px;font-weight:600">Send an Inquiry &rarr;</span>
+    </article>
+  </section>`;
+}
+
+function renderFoundationsArt() {
+  return `
+  <section style="max-width:1180px;margin:0 auto;padding:0 24px clamp(48px,6vw,88px)">
+    <h2 style="margin:0 0 8px;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(28px,3vw,38px)">Student Work — Art Foundations</h2>
+    <ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:clamp(16px,2vw,28px)">
+      ${FOUNDATIONS_ART.map((src, i) => `
+      <li>
+        <div style="aspect-ratio:4/5;border:1px solid rgba(28,42,56,0.14);overflow:hidden">
+          <img src="${src}" alt="Student artwork from Art Foundations class, photo ${i+1}" style="width:100%;height:100%;object-fit:cover;display:block" />
+        </div>
+      </li>`).join("")}
+    </ul>
+  </section>`;
+}
+
+function renderAdvancementArt() {
+  return `
+  <section style="max-width:1180px;margin:0 auto;padding:0 24px clamp(48px,6vw,88px)">
+    <h2 style="margin:0 0 8px;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(28px,3vw,38px)">Student Work — Art Advancement</h2>
+    <ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:clamp(16px,2vw,28px)">
+      ${ADVANCEMENT_ART.map((src, i) => `
+      <li>
+        <div style="aspect-ratio:4/5;border:1px solid rgba(28,42,56,0.14);overflow:hidden">
+          <img src="${src}" alt="Student artwork from Art Advancement class, photo ${i+1}" style="width:100%;height:100%;object-fit:cover;display:block" />
+        </div>
+      </li>`).join("")}
+    </ul>
+  </section>`;
+}
+
+function renderClasses() {
+  return `
+  <section style="max-width:1180px;margin:0 auto;padding:clamp(48px,6vw,88px) 24px clamp(24px,3vw,40px)">
+    <p style="margin:0 0 20px;font-size:13px;letter-spacing:0.16em;text-transform:uppercase;color:#4E7F7C;font-weight:600">Art Classes</p>
+    <h1 style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(38px,5.4vw,64px);line-height:1.05;max-width:24ch">A Place to Grow as an Artist</h1>
+    <p style="margin:24px 0 0;font-size:19px;line-height:1.6;color:#4A5866;max-width:60ch">From joyful exploration to strong foundational skills and advanced artistic development, each level supports creativity, confidence, and meaningful growth.</p>
+  </section>
+
+  ${state.classLevel === null ? renderLevelCards() : renderLevelDetail(state.classLevel)}
+
+  ${renderInquiryCTA()}`;
+}
+
+function renderContact() {
+  return `
+  <section style="max-width:1180px;margin:0 auto;padding:clamp(48px,6vw,80px) 24px clamp(24px,3vw,36px)">
+    <p style="margin:0 0 20px;font-size:13px;letter-spacing:0.16em;text-transform:uppercase;color:#4E7F7C;font-weight:600">Contact</p>
+    <h1 style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(38px,5.4vw,62px);line-height:1.05;max-width:22ch">Let's Plan Something Creative</h1>
+    <p style="margin:24px 0 0;font-size:19px;line-height:1.6;color:#4A5866;max-width:58ch">Tell us about your celebration, class, or community program, and we'll help you choose the right creative experience.</p>
+  </section>
+
+  <section style="max-width:1180px;margin:0 auto;padding:clamp(16px,2vw,28px) 24px clamp(56px,7vw,96px);display:flex;flex-wrap:wrap;gap:clamp(32px,4vw,64px);align-items:flex-start">
+    <div style="flex:3 1 420px;min-width:0">
+      ${state.submitted ? `
+      <div role="status" style="border:1px solid rgba(78,127,124,0.4);background:#FFFDF8;padding:clamp(28px,3vw,44px)">
+        <h2 style="margin:0 0 14px;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:30px">Thank you.</h2>
+        <p style="margin:0 0 24px;font-size:17px;line-height:1.7;color:#3E4C5A;max-width:52ch">Thank you for sharing your details. We'll review your request and contact you to discuss availability, project options, and pricing.</p>
+        <button onclick="resetForm()" style="padding:13px 24px;border:1px solid #1C2A38;border-radius:999px;background:none;font-size:15.5px;font-weight:600;cursor:pointer">Submit another inquiry</button>
+      </div>` : `
+      <form onsubmit="submitForm(event)" style="background:#FFFDF8;border:1px solid rgba(28,42,56,0.13);padding:clamp(24px,3vw,40px);display:grid;gap:22px">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px">
+          <label style="display:grid;gap:7px;font-size:14px;font-weight:600;color:#3E4C5A">Your name
+            <input type="text" name="name" required autocomplete="name" style="padding:12px 14px;border:1px solid rgba(28,42,56,0.22);background:#FAF6EF;font-size:16px;font-weight:400" />
+          </label>
+          <label style="display:grid;gap:7px;font-size:14px;font-weight:600;color:#3E4C5A">Email
+            <input type="email" name="email" required autocomplete="email" style="padding:12px 14px;border:1px solid rgba(28,42,56,0.22);background:#FAF6EF;font-size:16px;font-weight:400" />
+          </label>
+          <label style="display:grid;gap:7px;font-size:14px;font-weight:600;color:#3E4C5A">Phone
+            <input type="tel" name="phone" autocomplete="tel" style="padding:12px 14px;border:1px solid rgba(28,42,56,0.22);background:#FAF6EF;font-size:16px;font-weight:400" />
+          </label>
+          <label style="display:grid;gap:7px;font-size:14px;font-weight:600;color:#3E4C5A">Type of service
+            <select name="service" style="padding:12px 14px;border:1px solid rgba(28,42,56,0.22);background:#FAF6EF;font-size:16px;font-weight:400">
+              <option>Art party</option><option>Art class</option><option>Private lesson</option><option>School, library, or community workshop</option><option>Face painting for an event</option><option>Not sure yet</option>
+            </select>
+          </label>
+        </div>
+
+        <fieldset style="border:1px solid rgba(28,42,56,0.16);padding:20px;margin:0">
+          <legend style="padding:0 8px;font-size:14px;font-weight:600;color:#3E4C5A">What are you interested in?</legend>
+          <ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px">
+            ${CONTENT.serviceOptions.map(opt => `<li><label style="display:flex;gap:10px;align-items:flex-start;font-size:15.5px;line-height:1.45;color:#3E4C5A"><input type="checkbox" name="interest" value="${opt}" style="margin-top:3px;width:18px;height:18px;accent-color:#B8543F" /><span>${opt}</span></label></li>`).join("")}
+          </ul>
+        </fieldset>
+
+        <label style="display:grid;gap:7px;font-size:14px;font-weight:600;color:#3E4C5A">Anything else we should know?
+          <textarea name="notes" rows="3" style="padding:12px 14px;border:1px solid rgba(28,42,56,0.22);background:#FAF6EF;font-size:16px;font-weight:400;resize:vertical"></textarea>
+        </label>
+
+        <p style="margin:0;font-size:14px;line-height:1.7;color:#6B7784;max-width:70ch">Submitting this form is an inquiry and does not confirm a reservation. Availability and final pricing will be confirmed after the details are reviewed. Final pricing depends on location, group size, activity, customization, and event details.</p>
+        <button type="submit" class="btn-primary" style="justify-self:start;padding:15px 30px;border:0;border-radius:999px;background:#B8543F;color:#FFFDF8;font-size:16px;font-weight:600;cursor:pointer">Send Inquiry</button>
+      </form>`}
+    </div>
+
+    <aside style="flex:1 1 260px;min-width:0;display:grid;gap:28px;position:sticky;top:96px">
+      <div style="border-top:2px solid #1C2A38;padding-top:18px">
+        <h2 style="margin:0 0 12px;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:24px">Reach Us Directly</h2>
+        <ul style="display:grid;gap:8px;font-size:16px;color:#3E4C5A">
+          <li><a href="tel:+14087022075">(408) 702-2075</a></li>
+          <li><a href="mailto:pardis.bakhtiarii@gmail.com">pardis.bakhtiarii@gmail.com</a></li>
+        </ul>
+      </div>
+    </aside>
+  </section>`;
+}
+
+function renderGallery() {
+  return "";
+}
+
+function renderCTA() {
+  return "";
+}
+
+function renderFooter() {
+  return `
+  <footer style="background:#1C2A38;color:#EDE6DA">
+    <div style="max-width:1180px;margin:0 auto;padding:clamp(44px,5vw,72px) 24px 32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:36px">
+      <div>
+        <p style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-size:30px;line-height:1;color:#FAF6EF">Paradise Art</p>
+        <p style="margin:12px 0 0;font-size:15px;line-height:1.7;color:#B9C3CE;max-width:30ch">Children's art parties, classes, and workshops in the San Francisco Bay Area, California.</p>
+      </div>
+      <nav aria-label="Footer" style="display:grid;gap:9px;align-content:start">
+        ${CONTENT.nav.map(n => `<button class="footlink" onclick="go('${n.id}')" style="justify-self:start;background:none;border:0;padding:0;color:#DCD3C6;font-size:15px;cursor:pointer;text-align:left">${n.label}</button>`).join("")}
+      </nav>
+      <div style="display:grid;gap:9px;align-content:start;font-size:15px;color:#DCD3C6">
+        <a href="tel:+14087022075" style="color:#DCD3C6;border-bottom-color:rgba(220,211,198,0.4)">(408) 702-2075</a>
+        <a href="mailto:pardis.bakhtiarii@gmail.com" style="color:#DCD3C6;border-bottom-color:rgba(220,211,198,0.4)">pardis.bakhtiarii@gmail.com</a>
+      </div>
+    </div>
+    <div style="max-width:1180px;margin:0 auto;padding:0 24px clamp(80px,9vw,44px)"></div>
+  </footer>`;
+}
+
+function renderStickyBar() {
+  const narrow = window.innerWidth < 860;
+  if (!narrow) return "";
+  return `
+  <div style="position:fixed;left:0;right:0;bottom:0;z-index:50;padding:12px 16px;background:rgba(250,246,239,0.95);backdrop-filter:blur(8px);border-top:1px solid rgba(28,42,56,0.14)">
+    <button class="btn-primary" onclick="go('contact')" style="width:100%;padding:15px;border:0;border-radius:999px;background:#B8543F;color:#FFFDF8;font-size:16.5px;font-weight:600;cursor:pointer;min-height:52px">Send an Inquiry</button>
+  </div>`;
+}
+
+function renderMain() {
+  switch (state.page) {
+    case "home": return renderHome();
+    case "parties": return renderParties();
+    case "classes": return renderClasses();
+    case "contact": return renderContact();
+    default: return renderHome();
+  }
+}
+
+function applyMeta() {
+  const m = CONTENT.meta[state.page] || CONTENT.meta.home;
+  document.title = m.title;
+  let tag = document.querySelector('meta[name="description"]');
+  if (!tag) { tag = document.createElement("meta"); tag.setAttribute("name", "description"); document.head.appendChild(tag); }
+  tag.setAttribute("content", m.desc);
+}
+
+function render() {
+  const root = document.getElementById("root");
+  root.innerHTML = `
+    ${renderHeader()}
+    <main style="flex:1">
+      ${renderMain()}
+      ${renderGallery()}
+      ${renderCTA()}
+    </main>
+    ${renderFooter()}
+    ${renderStickyBar()}
+  `;
+  applyMeta();
+}
+
+window.addEventListener("resize", () => {
+  // only need to re-render the sticky bar visibility
+  const existing = document.querySelector("#root > div[data-sticky]");
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
