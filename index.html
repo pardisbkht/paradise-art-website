@@ -41,6 +41,7 @@
   a { color: #B8543F; text-decoration: none; border-bottom: 1px solid rgba(184,84,63,0.35); }
   a:hover { color: #1C2A38; border-bottom-color: rgba(28,42,56,0.4); }
   button, input, select, textarea { font: inherit; color: inherit; }
+  label > input, label > select, label > textarea { width: 100%; min-width: 0; }
   :focus-visible { outline: 2px solid #B8543F; outline-offset: 3px; }
   ul { margin: 0; padding: 0; list-style: none; }
   p { text-wrap: pretty; }
@@ -55,6 +56,7 @@
 <body>
 <noscript><main style="max-width:720px;margin:40px auto;padding:0 20px;font-family:Georgia,serif;color:#1C2A38"><h1>Paradise Art: Mobile Art Parties and Children's Art Classes</h1><p>Personalized mobile art parties, guided canvas painting, creative mixed-media parties, face painting, private lessons, children's art classes, and school and community workshops in Dublin, Pleasanton, San Ramon, Livermore and the Tri-Valley, California.</p><p>Call or text <a href="tel:+14087022075">408-702-2075</a> or email <a href="mailto:contact@paradiseartstudio.com">contact@paradiseartstudio.com</a>.</p></main></noscript>
 <div id="root" style="min-height:100vh;display:flex;flex-direction:column;background:#FAF6EF"></div>
+<noscript><div style="max-width:700px;margin:40px auto;padding:0 24px;font-family:Arial,sans-serif"><h1>Paradise Art: Mobile Art Parties and Children's Art Classes</h1><p>Mobile kids' art parties, art classes, private lessons, face painting, and school and community workshops in Dublin, Pleasanton, San Ramon, Livermore, and the Tri-Valley. Call or text (408) 702-2075.</p></div></noscript>
 
 <script>
 const STUDENT_ART = [
@@ -114,6 +116,32 @@ const HOME_HERO_PHOTO = "images/image-43.jpg";
 
 const COMMUNITY_WORKSHOP_PHOTO = "images/image-44.jpg";
 
+/* =====================================================
+   EASY SETTINGS: edit these lines to update the site
+   ===================================================== */
+const SETTINGS = {
+  phone: "(408) 702-2075",
+  phoneLink: "+14087022075",
+  email: "contact@paradiseartstudio.com",
+  // Inquiry form messages are emailed to this address through FormSubmit.co (free).
+  // The very first inquiry sends an activation email to this address: click the link in it once.
+  formEmail: "pardis.bakhtiarii@gmail.com",
+  serviceArea: "Dublin, Pleasanton, San Ramon, Livermore, and the Tri-Valley",
+  // Banner at the top of every page. Change it each season, or set to "" to hide it.
+  announcement: "Now booking winter break parties and holiday art workshops. Weekend dates fill first.",
+  // Paste your Google review link here (from your Google Business Profile). "" hides the button.
+  googleReviewLink: "",
+  // "Starting at" prices shown on the Art Parties and Classes pages, e.g. "$350". "" hides the price.
+  prices: { canvas: "", mixed: "", face: "", workshop: "", classes: "" },
+  // Real parent reviews, e.g. { quote: "The kids loved it!", name: "Sarah, Pleasanton" }
+  testimonials: []
+};
+const PARTY_PRICE_KEYS = ["canvas", "mixed", "face", "workshop"];
+const PARTY_OPTIONS = ["Guided Canvas Painting Party", "Creative Mixed-Media Party", "Face Painting", "School, library, or community workshop"];
+const LEVEL_OPTIONS = ["Art Exploration (ages 4–6)", "Art Foundations (ages 7–9)", "Art Advancement (ages 10+)"];
+const CITIES = ["Dublin", "Pleasanton", "San Ramon", "Livermore", "Danville", "Castro Valley", "Fremont", "Other"];
+const HEARD_FROM = ["Google search", "Google Maps", "Instagram", "Facebook group", "Nextdoor", "Yelp", "Friend or family", "School or PTA", "Went to a party we hosted", "Other"];
+
 const CONTENT = {
   nav: [
     { id: "home", label: "Home" },
@@ -166,7 +194,7 @@ const CONTENT = {
     { label: "Community Workshops", caption: "Schools, libraries, and events", slot: "gallery — community workshops", alt: "Placeholder image representing community workshops" }
   ],
   testimonials: ["Customer testimonial coming soon.", "Customer testimonial coming soon.", "Customer testimonial coming soon."],
-  serviceOptions: ["Guided Canvas Painting Party", "Creative Mixed-Media Party", "Face Painting", "Collaborative Birthday Masterpiece", "Art Exploration (ages 5–7)", "Art Foundations (ages 7–10)", "Art Advancement (ages 10+)", "Private lesson", "School, library, or community workshop"],
+  serviceOptions: ["Guided Canvas Painting Party", "Creative Mixed-Media Party", "Face Painting", "Collaborative Birthday Masterpiece", "Art Exploration (ages 4–6)", "Art Foundations (ages 7–9)", "Art Advancement (ages 10+)", "Online class", "Private lesson", "School, library, or community workshop"],
   faq: [
     { q: "What ages are the activities designed for?", a: "Programs are designed for children approximately ages 5 and older. Projects and instruction are adjusted to the ages in your group." },
     { q: "How do I select the right class level?", a: "Age ranges are general guidelines. Tell us about your child's experience, interests, confidence, and readiness for structured instruction, and we'll recommend a level." },
@@ -191,15 +219,34 @@ const CONTENT = {
   ]
 };
 
-let state = { page: "home", submitted: false, classLevel: null };
+function pageFromHash() {
+  const h = (location.hash || "").replace("#", "");
+  return CONTENT.meta[h] ? h : "home";
+}
+
+let state = { page: pageFromHash(), submitted: false, sendFailed: false, lastData: null, classLevel: null, prefill: null };
 
 function go(page) {
   state.page = page;
   state.submitted = false;
   state.classLevel = null;
+  const target = page === "home" ? location.pathname + location.search : "#" + page;
+  if (pageFromHash() !== page || (page === "home" && location.hash)) {
+    try { history.pushState(null, "", target); } catch (e) {}
+  }
   window.scrollTo({ top: 0, behavior: "auto" });
   render();
 }
+function inquire(option) {
+  state.prefill = option || null;
+  go("contact");
+}
+window.addEventListener("popstate", () => {
+  state.page = pageFromHash();
+  state.submitted = false;
+  state.classLevel = null;
+  render();
+});
 function selectLevel(idx) {
   state.classLevel = idx;
   window.scrollTo({ top: 0, behavior: "auto" });
@@ -217,14 +264,45 @@ function goGallery() {
     if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80, behavior: "smooth" });
   }, 60);
 }
-function submitForm(e) {
+async function submitForm(e) {
   e.preventDefault();
+  const form = e.target;
+  const btn = form.querySelector('button[type="submit"]');
+  const data = {};
+  for (const [k, v] of new FormData(form).entries()) {
+    if (!v) continue;
+    data[k] = data[k] ? data[k] + ", " + v : v;
+  }
+  if (data._honey) return; // spam bot
+  data._subject = "New website inquiry: " + (data.name || "") + (data.event_date ? " (" + data.event_date + ")" : "");
+  data._template = "table";
+  data._replyto = data.email || "";
+  if (btn) { btn.disabled = true; btn.textContent = "Sending..."; }
+  state.lastData = data;
+  try {
+    const res = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(SETTINGS.formEmail), {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(data)
+    });
+    if (!res.ok) throw new Error("send failed");
+    state.sendFailed = false;
+  } catch (err) {
+    state.sendFailed = true;
+  }
   state.submitted = true;
+  state.prefill = null;
   render();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
+function inquiryMailto() {
+  const d = state.lastData || {};
+  const lines = Object.keys(d).filter(k => !k.startsWith("_")).map(k => k.replace(/_/g, " ") + ": " + d[k]);
+  return "mailto:" + SETTINGS.email + "?subject=" + encodeURIComponent("Inquiry: " + (d.name || "")) + "&body=" + encodeURIComponent(lines.join("\n"));
+}
 function resetForm() {
   state.submitted = false;
+  state.sendFailed = false;
   render();
 }
 
@@ -253,6 +331,7 @@ function renderHeader() {
       </button>
       <nav aria-label="Main" style="display:flex;align-items:center;gap:4px;flex-wrap:wrap">
         ${renderNav()}
+        <a href="tel:${SETTINGS.phoneLink}" style="margin-left:8px;font-size:14.5px;font-weight:600;color:#1C2A38;border-bottom:0;padding:8px 6px">Call or Text ${SETTINGS.phone}</a>
         <button class="btn-primary" onclick="go('contact')" style="margin-left:10px;padding:11px 20px;border:1px solid #1C2A38;border-radius:999px;background:#1C2A38;color:#FAF6EF;font-size:14.5px;font-weight:500;cursor:pointer">Send an Inquiry</button>
       </nav>
     </div>
@@ -274,6 +353,13 @@ function renderHome() {
     <div style="max-width:560px">
       <h1 style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(44px,6.4vw,74px);line-height:1.03;letter-spacing:-0.015em">Art Parties and Art Classes for Every Young Artist</h1>
       <p style="margin:26px 0 0;font-size:19px;line-height:1.6;color:#4A5866;max-width:50ch">We are passionate about innovative curriculum design in visual arts teaching, and we bring that same care to every art party we host. Whether you're searching for art classes or planning a creative celebration, we offer engaging instruction and memorable experiences for every student and guest.</p>
+      <p style="margin:18px 0 0;font-size:16px;line-height:1.6;color:#1C2A38;font-weight:600">We come to you: ${SETTINGS.serviceArea}.</p>
+      <p style="margin:6px 0 0;font-size:15.5px;line-height:1.6;color:#4A5866">Led by a Ph.D.-trained art educator with more than 15 years of experience. All materials, setup, and cleanup included.</p>
+      <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px">
+        <button class="btn-primary" onclick="inquire('Guided Canvas Painting Party')" style="padding:15px 28px;border:0;border-radius:999px;background:#B8543F;color:#FFFDF8;font-size:16px;font-weight:600;cursor:pointer">Book an Art Party</button>
+        <button class="btn-outline" onclick="go('classes')" style="padding:15px 28px;border:1px solid rgba(28,42,56,0.35);border-radius:999px;background:none;color:#1C2A38;font-size:16px;font-weight:600;cursor:pointer">See Art Classes</button>
+      </div>
+      <p style="margin:16px 0 0;font-size:15px;color:#4A5866">Prefer to talk? Call or text <a href="tel:${SETTINGS.phoneLink}">${SETTINGS.phone}</a></p>
     </div>
     <div style="position:relative">
       <div style="aspect-ratio:4/5;border:1px solid rgba(28,42,56,0.14);overflow:hidden"><img fetchpriority="high" decoding="async" src="${HOME_HERO_PHOTO}" alt="Children painting on canvases at an outdoor art party" style="width:100%;height:100%;object-fit:cover;display:block" /></div>
@@ -290,6 +376,10 @@ function renderHome() {
       <p style="margin:0;font-size:17px;line-height:1.75;color:#3E4C5A">We cultivate curiosity, build the courage to experiment, and develop a sense of self identity.</p>
     </div>
   </section>
+
+  ${renderServiceCards()}
+  ${renderWhyUs()}
+  ${renderReviews()}
 
   <section style="background:#FFFDF8;border-top:1px solid rgba(28,42,56,0.1)">
     <div style="max-width:1180px;margin:0 auto;padding:clamp(56px,7vw,96px) 24px">
@@ -313,6 +403,74 @@ function renderHome() {
   ${renderInquiryCTA()}`;
 }
 
+function renderServiceCards() {
+  const cards = [
+    { title: "Birthday Art Parties", body: "Guided canvas or mixed-media parties at your home, park, or venue. Every child takes home a finished piece.", photo: CANVAS_PARTY_PHOTO, alt: "Children painting canvases at a birthday art party", btn: "See Party Options", action: "go('parties')" },
+    { title: "Kids' Art Classes", body: "Small-group and private classes for ages 4 and up, from first exploration to portfolio-level skills. In person or online.", photo: MIXEDMEDIA_PARTY_PHOTO, alt: "Children making mixed-media art in class", btn: "See Classes", action: "go('classes')" },
+    { title: "Face Painting", body: "Butterflies, superheroes, animals, and more. Add it to a party or a community event.", photo: FACE_PAINTING_PHOTO, alt: "Child with a butterfly face painting", btn: "Add Face Painting", action: "inquire('Face Painting')" },
+    { title: "School & Community Workshops", body: "Custom workshops for schools, PTAs, libraries, and community events, planned around your group and budget.", photo: COMMUNITY_WORKSHOP_PHOTO, alt: "Children making a collaborative artwork at a library workshop", btn: "Request a Workshop", action: "inquire('School, library, or community workshop')" }
+  ];
+  return `
+  <section style="max-width:1180px;margin:0 auto;padding:0 24px clamp(56px,7vw,96px)">
+    <h2 style="margin:0 0 28px;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(30px,3.4vw,42px)">What Would You Like to Plan?</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px">
+      ${cards.map(c => `
+      <article style="background:#FFFDF8;border:1px solid rgba(28,42,56,0.13);display:flex;flex-direction:column">
+        <div style="aspect-ratio:4/3;overflow:hidden"><img src="${c.photo}" alt="${c.alt}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block" /></div>
+        <div style="padding:22px;display:flex;flex-direction:column;gap:12px;flex:1">
+          <h3 style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:24px">${c.title}</h3>
+          <p style="margin:0;font-size:15.5px;line-height:1.6;color:#4A5866;flex:1">${c.body}</p>
+          <button class="btn-outline-dark" onclick="${c.action}" style="justify-self:start;align-self:flex-start;padding:11px 20px;border:1px solid #1C2A38;border-radius:999px;background:none;color:#1C2A38;font-size:15px;font-weight:600;cursor:pointer">${c.btn}</button>
+        </div>
+      </article>`).join("")}
+    </div>
+  </section>`;
+}
+
+function renderWhyUs() {
+  return `
+  <section style="max-width:1180px;margin:0 auto;padding:0 24px clamp(56px,7vw,96px)">
+    <h2 style="margin:0 0 28px;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(30px,3.4vw,42px)">Why Families Choose Paradise Art</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px">
+      ${CONTENT.differentiators.map(d => `
+      <div style="border-top:2px solid #B8543F;padding-top:16px">
+        <h3 style="margin:0 0 8px;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:23px">${d.title}</h3>
+        <p style="margin:0;font-size:15.5px;line-height:1.65;color:#4A5866">${d.body}</p>
+      </div>`).join("")}
+    </div>
+  </section>`;
+}
+
+function renderReviews() {
+  const t = SETTINGS.testimonials || [];
+  if (!t.length && !SETTINGS.googleReviewLink) return "";
+  return `
+  <section style="max-width:1180px;margin:0 auto;padding:0 24px clamp(56px,7vw,96px)">
+    <h2 style="margin:0 0 28px;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(30px,3.4vw,42px)">What Parents Say</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px">
+      ${t.map(r => `
+      <figure style="margin:0;background:#FFFDF8;border:1px solid rgba(28,42,56,0.13);padding:26px">
+        <blockquote style="margin:0 0 14px;font-family:'Instrument Serif',Georgia,serif;font-size:21px;line-height:1.4">&ldquo;${r.quote}&rdquo;</blockquote>
+        <figcaption style="font-size:14.5px;color:#4A5866">${r.name}</figcaption>
+      </figure>`).join("")}
+    </div>
+    ${SETTINGS.googleReviewLink ? `<p style="margin:24px 0 0"><a href="${SETTINGS.googleReviewLink}" target="_blank" rel="noopener">Read more reviews or leave one on Google &rarr;</a></p>` : ""}
+  </section>`;
+}
+
+function renderFAQ() {
+  const items = CONTENT.faq.filter(f => !/PLACEHOLDER/.test(f.a));
+  return `
+  <section style="max-width:900px;margin:0 auto;padding:0 24px clamp(48px,6vw,80px)">
+    <h2 style="margin:0 0 20px;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(28px,3.2vw,38px)">Frequently Asked Questions</h2>
+    ${items.map(f => `
+    <details style="border-top:1px solid rgba(28,42,56,0.14);padding:16px 0">
+      <summary style="cursor:pointer;font-size:17px;font-weight:600;color:#1C2A38">${f.q}</summary>
+      <p style="margin:10px 0 0;font-size:16px;line-height:1.7;color:#4A5866">${f.a}</p>
+    </details>`).join("")}
+  </section>`;
+}
+
 function renderParties() {
   return `
   <section style="max-width:1180px;margin:0 auto;padding:clamp(48px,6vw,88px) 24px clamp(24px,3vw,40px)">
@@ -322,7 +480,7 @@ function renderParties() {
   </section>
 
   <section style="max-width:1180px;margin:0 auto;padding:clamp(32px,4vw,56px) 24px clamp(48px,6vw,88px);display:grid;gap:32px">
-    ${CONTENT.parties.map(p => `
+    ${CONTENT.parties.map((p, i) => `
     <article style="background:#FFFDF8;border:1px solid rgba(28,42,56,0.13);display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
       ${p.photo ? `<div style="min-height:280px;overflow:hidden"><img loading="lazy" decoding="async" src="${p.photo}" alt="${p.alt}" style="width:100%;height:100%;object-fit:cover;display:block" /></div>` : photoPlaceholder(p.alt, p.slot, "min-height:280px")}
       <div style="padding:clamp(28px,3vw,44px)">
@@ -334,10 +492,13 @@ function renderParties() {
         ${p.facts.length ? `<dl style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px;margin:0 0 28px;padding:20px 0;border-top:1px solid rgba(28,42,56,0.12);border-bottom:1px solid rgba(28,42,56,0.12)">
           ${p.facts.map(f => `<div><dt style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#7A8794;margin-bottom:6px">${f.k}</dt><dd style="margin:0;font-size:15.5px;color:#1C2A38">${f.v}</dd></div>`).join("")}
         </dl>` : ""}
+        ${SETTINGS.prices[PARTY_PRICE_KEYS[i]] ? `<p style="margin:0 0 18px;font-size:16.5px;color:#1C2A38">Starting at <strong>${SETTINGS.prices[PARTY_PRICE_KEYS[i]]}</strong></p>` : ""}
+        <button class="btn-primary" onclick="inquire('${PARTY_OPTIONS[i]}')" style="padding:14px 26px;border:0;border-radius:999px;background:#B8543F;color:#FFFDF8;font-size:15.5px;font-weight:600;cursor:pointer">${p.cta}</button>
       </div>
     </article>`).join("")}
   </section>
 
+  ${renderFAQ()}
   ${renderInquiryCTA()}`;
 }
 
@@ -367,7 +528,8 @@ function renderLevelDetail(idx) {
         <h1 style="margin:0 0 16px;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(30px,3vw,42px)">${lv.title}</h1>
         <p style="margin:0 0 16px;font-size:16.5px;line-height:1.7;color:#3E4C5A;max-width:48ch">${lv.blurb}</p>
         <p style="margin:0 0 24px;font-size:16px;line-height:1.7;color:#4A5866;max-width:48ch">${lv.detail}</p>
-        <button class="btn-outline-dark" onclick="go('contact')" style="padding:14px 26px;border:1px solid #1C2A38;border-radius:999px;background:none;color:#1C2A38;font-size:15.5px;font-weight:600;cursor:pointer">Ask About This Class</button>
+        ${SETTINGS.prices.classes ? `<p style="margin:0 0 18px;font-size:16.5px;color:#1C2A38">Starting at <strong>${SETTINGS.prices.classes}</strong></p>` : ""}
+        <button class="btn-outline-dark" onclick="inquire('${LEVEL_OPTIONS[idx]}')" style="padding:14px 26px;border:1px solid #1C2A38;border-radius:999px;background:none;color:#1C2A38;font-size:15.5px;font-weight:600;cursor:pointer">Ask About This Class</button>
       </div>
       <div>
         <h3 style="margin:0 0 14px;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#7A8794;font-weight:600">Skills Covered</h3>
@@ -392,7 +554,7 @@ function renderLevelCards() {
       <p style="margin:0 0 20px;font-size:16px;line-height:1.65;color:#4A5866">${lv.blurb}</p>
       <span style="color:#B8543F;font-size:15px;font-weight:600">See details &rarr;</span>
     </article>`).join("")}
-    <article onclick="go('contact')" style="cursor:pointer;background:#FFFDF8;border:1px solid rgba(28,42,56,0.13);padding:clamp(28px,3vw,40px);transition:border-color .15s" onmouseover="this.style.borderColor='rgba(184,84,63,0.5)'" onmouseout="this.style.borderColor='rgba(28,42,56,0.13)'">
+    <article onclick="inquire('Online class')" style="cursor:pointer;background:#FFFDF8;border:1px solid rgba(28,42,56,0.13);padding:clamp(28px,3vw,40px);transition:border-color .15s" onmouseover="this.style.borderColor='rgba(184,84,63,0.5)'" onmouseout="this.style.borderColor='rgba(28,42,56,0.13)'">
       <p style="margin:0 0 10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;letter-spacing:0.1em;color:#4E7F7C">All Ages</p>
       <h2 style="margin:0 0 14px;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(24px,2.4vw,30px)">Online Classes</h2>
       <p style="margin:0 0 20px;font-size:16px;line-height:1.65;color:#4A5866">Live, guided art instruction from home—the same creative curriculum, taught over video for students who prefer to learn remotely.</p>
@@ -456,8 +618,12 @@ function renderContact() {
     <div style="flex:3 1 420px;min-width:0">
       ${state.submitted ? `
       <div role="status" style="border:1px solid rgba(78,127,124,0.4);background:#FFFDF8;padding:clamp(28px,3vw,44px)">
+        ${state.sendFailed ? `
+        <h2 style="margin:0 0 14px;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:30px">Almost there.</h2>
+        <p style="margin:0 0 20px;font-size:17px;line-height:1.7;color:#3E4C5A;max-width:52ch">Your inquiry could not be sent automatically. Please tap below to send the same details by email, or call or text <a href="tel:${SETTINGS.phoneLink}">${SETTINGS.phone}</a>.</p>
+        <p style="margin:0 0 24px"><a class="btn-primary" href="${inquiryMailto()}" style="display:inline-block;padding:14px 26px;border:0;border-radius:999px;background:#B8543F;color:#FFFDF8;font-size:16px;font-weight:600">Send by Email</a></p>` : `
         <h2 style="margin:0 0 14px;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:30px">Thank you.</h2>
-        <p style="margin:0 0 24px;font-size:17px;line-height:1.7;color:#3E4C5A;max-width:52ch">Thank you for sharing your details. We'll review your request and contact you to discuss availability, project options, and pricing.</p>
+        <p style="margin:0 0 24px;font-size:17px;line-height:1.7;color:#3E4C5A;max-width:52ch">Your inquiry was sent. We will reply within one business day to discuss availability, project options, and pricing. For a faster answer, call or text <a href="tel:${SETTINGS.phoneLink}">${SETTINGS.phone}</a>.</p>`}
         <button onclick="resetForm()" style="padding:13px 24px;border:1px solid #1C2A38;border-radius:999px;background:none;font-size:15.5px;font-weight:600;cursor:pointer">Submit another inquiry</button>
       </div>` : `
       <form onsubmit="submitForm(event)" style="background:#FFFDF8;border:1px solid rgba(28,42,56,0.13);padding:clamp(24px,3vw,40px);display:grid;gap:22px">
@@ -476,17 +642,40 @@ function renderContact() {
               <option>Art party</option><option>Art class</option><option>Private lesson</option><option>School, library, or community workshop</option><option>Face painting for an event</option><option>Not sure yet</option>
             </select>
           </label>
+          <label style="display:grid;gap:7px;font-size:14px;font-weight:600;color:#3E4C5A">Event or start date
+            <input type="date" name="event_date" style="padding:12px 14px;border:1px solid rgba(28,42,56,0.22);background:#FAF6EF;font-size:16px;font-weight:400" />
+          </label>
+          <label style="display:grid;gap:7px;font-size:14px;font-weight:600;color:#3E4C5A">City
+            <select name="city" style="padding:12px 14px;border:1px solid rgba(28,42,56,0.22);background:#FAF6EF;font-size:16px;font-weight:400">
+              <option value="">Choose a city</option>
+              ${CITIES.map(c => `<option>${c}</option>`).join("")}
+            </select>
+          </label>
+          <label style="display:grid;gap:7px;font-size:14px;font-weight:600;color:#3E4C5A">Number of children
+            <input type="number" name="number_of_children" min="1" max="200" inputmode="numeric" style="padding:12px 14px;border:1px solid rgba(28,42,56,0.22);background:#FAF6EF;font-size:16px;font-weight:400" />
+          </label>
+          <label style="display:grid;gap:7px;font-size:14px;font-weight:600;color:#3E4C5A">Ages of children
+            <input type="text" name="ages" placeholder="e.g. 6 to 8" style="padding:12px 14px;border:1px solid rgba(28,42,56,0.22);background:#FAF6EF;font-size:16px;font-weight:400" />
+          </label>
         </div>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
 
         <fieldset style="border:1px solid rgba(28,42,56,0.16);padding:20px;margin:0">
           <legend style="padding:0 8px;font-size:14px;font-weight:600;color:#3E4C5A">What are you interested in?</legend>
           <ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px">
-            ${CONTENT.serviceOptions.map(opt => `<li><label style="display:flex;gap:10px;align-items:flex-start;font-size:15.5px;line-height:1.45;color:#3E4C5A"><input type="checkbox" name="interest" value="${opt}" style="margin-top:3px;width:18px;height:18px;accent-color:#B8543F" /><span>${opt}</span></label></li>`).join("")}
+            ${CONTENT.serviceOptions.map(opt => `<li><label style="display:flex;gap:10px;align-items:flex-start;font-size:15.5px;line-height:1.45;color:#3E4C5A"><input type="checkbox" name="interest" value="${opt}" ${state.prefill === opt ? "checked" : ""} style="margin-top:3px;width:18px;height:18px;accent-color:#B8543F" /><span>${opt}</span></label></li>`).join("")}
           </ul>
         </fieldset>
 
         <label style="display:grid;gap:7px;font-size:14px;font-weight:600;color:#3E4C5A">Anything else we should know?
-          <textarea name="notes" rows="3" style="padding:12px 14px;border:1px solid rgba(28,42,56,0.22);background:#FAF6EF;font-size:16px;font-weight:400;resize:vertical"></textarea>
+          <textarea name="notes" rows="3" placeholder="Party theme, the birthday child's favorite things, indoor or outdoor, preferred time" style="padding:12px 14px;border:1px solid rgba(28,42,56,0.22);background:#FAF6EF;font-size:16px;font-weight:400;resize:vertical"></textarea>
+        </label>
+
+        <label style="display:grid;gap:7px;font-size:14px;font-weight:600;color:#3E4C5A">How did you hear about us?
+          <select name="heard_about_us" style="padding:12px 14px;border:1px solid rgba(28,42,56,0.22);background:#FAF6EF;font-size:16px;font-weight:400">
+            <option value="">Choose one</option>
+            ${HEARD_FROM.map(h => `<option>${h}</option>`).join("")}
+          </select>
         </label>
 
         <p style="margin:0;font-size:14px;line-height:1.7;color:#6B7784;max-width:70ch">Submitting this form is an inquiry and does not confirm a reservation. Availability and final pricing will be confirmed after the details are reviewed. Final pricing depends on location, group size, activity, customization, and event details.</p>
@@ -498,8 +687,11 @@ function renderContact() {
       <div style="border-top:2px solid #1C2A38;padding-top:18px">
         <h2 style="margin:0 0 12px;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:24px">Reach Us Directly</h2>
         <ul style="display:grid;gap:8px;font-size:16px;color:#3E4C5A">
-          <li><a href="tel:+14087022075">(408) 702-2075</a></li>
-          <li><a href="mailto:contact@paradiseartstudio.com">contact@paradiseartstudio.com</a></li>
+          <li><a href="tel:${SETTINGS.phoneLink}">Call or text ${SETTINGS.phone}</a></li>
+          <li><a href="mailto:${SETTINGS.email}">${SETTINGS.email}</a></li>
+        </ul>
+        <p style="margin:14px 0 0;font-size:15px;line-height:1.6;color:#4A5866">Serving ${SETTINGS.serviceArea}. We usually reply within one business day.</p>
+        <ul>
         </ul>
       </div>
     </aside>
@@ -526,8 +718,9 @@ function renderFooter() {
         ${CONTENT.nav.map(n => `<button class="footlink" onclick="go('${n.id}')" style="justify-self:start;background:none;border:0;padding:0;color:#DCD3C6;font-size:15px;cursor:pointer;text-align:left">${n.label}</button>`).join("")}
       </nav>
       <div style="display:grid;gap:9px;align-content:start;font-size:15px;color:#DCD3C6">
-        <a href="tel:+14087022075" style="color:#DCD3C6;border-bottom-color:rgba(220,211,198,0.4)">(408) 702-2075</a>
-        <a href="mailto:contact@paradiseartstudio.com" style="color:#DCD3C6;border-bottom-color:rgba(220,211,198,0.4)">contact@paradiseartstudio.com</a>
+        <a href="tel:${SETTINGS.phoneLink}" style="color:#DCD3C6;border-bottom-color:rgba(220,211,198,0.4)">Call or text ${SETTINGS.phone}</a>
+        <a href="mailto:${SETTINGS.email}" style="color:#DCD3C6;border-bottom-color:rgba(220,211,198,0.4)">${SETTINGS.email}</a>
+        <span style="color:#B9C3CE;font-size:14px;line-height:1.6">Serving ${SETTINGS.serviceArea}</span>
       </div>
     </div>
     <div style="max-width:1180px;margin:0 auto;padding:0 24px clamp(80px,9vw,44px)"></div>
@@ -539,7 +732,10 @@ function renderStickyBar() {
   if (!narrow) return "";
   return `
   <div style="position:fixed;left:0;right:0;bottom:0;z-index:50;padding:12px 16px;background:rgba(250,246,239,0.95);backdrop-filter:blur(8px);border-top:1px solid rgba(28,42,56,0.14)">
-    <button class="btn-primary" onclick="go('contact')" style="width:100%;padding:15px;border:0;border-radius:999px;background:#B8543F;color:#FFFDF8;font-size:16.5px;font-weight:600;cursor:pointer;min-height:52px">Send an Inquiry</button>
+    <div style="display:flex;gap:10px">
+      <a href="tel:${SETTINGS.phoneLink}" style="flex:1;display:flex;align-items:center;justify-content:center;padding:15px;border:1px solid #1C2A38;border-radius:999px;color:#1C2A38;font-size:16px;font-weight:600;min-height:52px">Call or Text</a>
+      <button class="btn-primary" onclick="go('contact')" style="flex:1.4;padding:15px;border:0;border-radius:999px;background:#B8543F;color:#FFFDF8;font-size:16px;font-weight:600;cursor:pointer;min-height:52px">Send an Inquiry</button>
+    </div>
   </div>`;
 }
 
@@ -564,6 +760,7 @@ function applyMeta() {
 function render() {
   const root = document.getElementById("root");
   root.innerHTML = `
+    ${SETTINGS.announcement ? `<div style="background:#1C2A38;color:#FAF6EF;text-align:center;padding:10px 16px;font-size:14.5px;line-height:1.5">${SETTINGS.announcement} <button onclick="go('contact')" style="background:none;border:0;color:#F2C9A9;font-weight:600;cursor:pointer;text-decoration:underline;padding:0 0 0 6px">Check a date</button></div>` : ""}
     ${renderHeader()}
     <main style="flex:1">
       ${renderMain()}
@@ -576,10 +773,12 @@ function render() {
   applyMeta();
 }
 
+// Re-render only when switching between phone and desktop layouts,
+// so the phone keyboard opening does not erase a half-filled form.
+let lastNarrow = window.innerWidth < 860;
 window.addEventListener("resize", () => {
-  // only need to re-render the sticky bar visibility
-  const existing = document.querySelector("#root > div[data-sticky]");
-  render();
+  const narrow = window.innerWidth < 860;
+  if (narrow !== lastNarrow) { lastNarrow = narrow; render(); }
 });
 
 render();
